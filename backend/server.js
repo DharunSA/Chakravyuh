@@ -42,8 +42,7 @@ app.post('/api/stage1/login', (req, res) => {
 
   const correctUsername = "thanos";
   const correctPasswordText = "novacorp";
-  const correctPasswordBinary = "01101110011011110111011001100001011000110110111101110010011100000000101000001010";
-  const correctPasswordBinaryWithSpaces = "01101110 01101111 01110110 01100001 01100011 01101111 01110010 01110000";
+  const correctPasswordBinary = "01101110 01101111 01110110 01100001 01100011 01101111 01110010 01110000 00001010";
   const stoneValue = "xandar_breached";
 
   // Check if username is correct
@@ -70,7 +69,7 @@ app.post('/api/stage1/login', (req, res) => {
   const normalizedPassword = password.replace(/\s+/g, '');
   const normalizedCorrect = correctPasswordBinary.replace(/\s+/g, '');
   
-  if (normalizedPassword === normalizedCorrect || password === correctPasswordBinaryWithSpaces) {
+  if (normalizedPassword === normalizedCorrect) {
     // SUCCESS!
     console.log('[Stage 1] SUCCESS: Binary password accepted!');
     return res.json({ 

@@ -545,3 +545,69 @@ h1 {
 .nav-link:hover {
   background-color: #0b3a82;
 }
+
+/* ===== STAGE 2: SPACE STONE ===== */
+.stage2 {
+  box-shadow: 0 8px 32px rgba(33, 150, 243, 0.3), 0 0 60px rgba(33, 150, 243, 0.1);
+  border: 2px solid #2196f3;
+}
+
+.stage2::before {
+  background: radial-gradient(circle, rgba(33, 150, 243, 0.1) 0%, transparent 70%);
+}
+
+.stage2 h1 {
+  color: #42a5f5;
+  text-shadow: 0 0 20px rgba(66, 165, 245, 0.5);
+  border-bottom: 2px solid #2196f3;
+}
+
+.stage2 .stage-subtitle {
+  color: #2196f3;
+}
+
+.space-stone-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(33, 150, 243, 0.9));
+}
+
+.riddle-container {
+  position: relative;
+  z-index: 1;
+  margin: 1.5rem auto;
+  max-width: 600px;
+}
+
+.space-riddle {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(30, 30, 30, 0.8) 100%);
+  border: 2px solid #2196f3;
+}
+
+.space-riddle h3 {
+  color: #42a5f5;
+}
+
+.space-hint {
+  background: rgba(30, 30, 30, 0.7);
+  border-left: 4px solid #2196f3;
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.space-hint b {
+  color: #42a5f5;
+}
+
+.space-success {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.15) 0%, rgba(30, 30, 30, 0.8) 100%);
+  border: 2px solid #2196f3;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.space-success code {
+  color: #42a5f5;
+  background: #0d1117;
+  border: 1px solid #1976d2;
+}
