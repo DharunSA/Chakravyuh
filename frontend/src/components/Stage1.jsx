@@ -1,0 +1,145 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import axios from 'axios';
+
+// Configure axios to *always* send cookies with requests
+axios.defaults.withCredentials = true;
+
+function Stage1() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  
+  // To display messages to the user
+  const [message, setMessage] = useState('');
+  const [isError, setIsError] = useState(false);
+  const [stoneValue, setStoneValue] = useState('');
+  const [showBinaryHint, setShowBinaryHint] = useState(false);
+
+  // To show/hide the form
+  const [isComplete, setIsComplete] = useState(false);
+
+  const handleLogin = async (e) => {
+    e.preventDefault(); // Stop the form from reloading the page
+    
+    try {
+      // Send the login attempt to our Node.js backend
+      const response = await axios.post('http://localhost:5000/api/stage1/login', {
+        username,
+        password
+      });
+
+      // --- Login Successful ---
+      setMessage(response.data.message);
+      setStoneValue(response.data.stoneValue);
+      setIsError(false);
+      setShowBinaryHint(false);
+      setIsComplete(true); // Hide the form, show the "next stage" link
+
+    } catch (error) {
+      // --- Login Failed ---
+      if (error.response && error.response.data) {
+        setMessage(error.response.data.message);
+        setShowBinaryHint(error.response.data.needsBinary || false);
+        setIsError(!error.response.data.needsBinary); // Don't show as error if it's the binary hint
+      } else {
+        setMessage('Error connecting to the vault. Is the server running?');
+        setIsError(true);
+        setShowBinaryHint(false);
+      }
+      setIsComplete(false);
+    }
+  };
+
+  return (
+    <div className="stage-container stage1">
+      <div className="stage-header">
+        <img src="/stones/Power_Stone_VFX.webp" alt="Power Stone" className="stone-icon power-stone-img" />
+        <h1>The Power Stone</h1>
+        <div className="stage-subtitle">Snap!!!</div>
+      </div>
+
+      {!isComplete && <p>Access the Galaxy's Secret Vault to retrieve the Power Stone from Xandar.</p>}
+
+      {!isComplete ? (
+        <>
+          {/* --- Main Challenge Layout: Riddles + Terminal Side by Side --- */}
+          <div className="challenge-layout">
+            {/* --- Riddles Section --- */}
+            <div className="riddles-section">
+              <div className="riddle-box">
+                <h3>🔮 Username Riddle:</h3>
+                <p className="riddle-text">
+                  "He sought balance, yet birthed chaos.<br />
+                  Half alive, half gone — his symmetry divine.<br />
+                  Speak the name of the one who snapped time."
+                </p>
+              </div>
+              <div className="riddle-box">
+                <h3>🔮 Password Riddle:</h3>
+                <p className="riddle-text">
+                  "We were the peacekeepers of the stars,<br />
+                  Guardians of light in a galaxy of scars.<br />
+                  We locked away the Orb — until he came."
+                </p>
+              </div>
+            </div>
+
+            {/* --- The Login Form --- */}
+            <div className="vault-terminal">
+              <div className="terminal-header">
+                <span className="terminal-title">🛡️ NOVA CORPS VAULT - TERMINAL ACCESS</span>
+                <span className="terminal-status">🔴 SECURED</span>
+              </div>
+              <form onSubmit={handleLogin} className="stage-form">
+                <div>
+                  <label htmlFor="username">Username:</label>
+                  <input
+                    type="text"
+                    id="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="Solve the riddle..."
+                    autoComplete="off"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="password">Password:</label>
+                  <input
+                    type="text"
+                    id="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Solve the riddle..."
+                    autoComplete="off"
+                  />
+                </div>
+                <button type="submit">🚀 ACCESS VAULT</button>
+              </form>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          {/* --- Success Screen --- */}
+          <div className="success-screen-compact">
+            <p>Stone 1 obtained</p>
+            <p>Keep this with you: <code>{stoneValue}</code></p>
+            <Link to="/stage2" className="nav-link-compact">
+              Next Stage →
+            </Link>
+          </div>
+        </>
+      )}
+
+      {/* --- Message Area --- */}
+      {!isComplete && message && (
+        <div className={`message ${isError ? 'error' : showBinaryHint ? 'binary-hint' : 'success'}`}>
+          {message}
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+export default Stage1;
