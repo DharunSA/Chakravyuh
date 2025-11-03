@@ -87,6 +87,60 @@ app.post('/api/stage1/login', (req, res) => {
   });
 });
 
+/**
+ * STAGE 4: THE SOUL STONE
+ * The Vormir Altar sacrifice endpoint.
+ * Players must provide companion_name (Gamora) and sacrifice_key (soul for a soul).
+ */
+app.post('/api/stage4/sacrifice', (req, res) => {
+  const { companion_name, sacrifice_key } = req.body;
+
+  console.log(`[Stage 4] Sacrifice attempt: companion='${companion_name}', key='${sacrifice_key}'`);
+
+  const correctCompanion = "gamora";
+  const correctKey = "soul_for_a_soul"; // Double Base64 encoded
+  const stoneValue = "vormir_sacrifice";
+
+  // Check if both values are provided
+  if (!companion_name || !sacrifice_key) {
+    console.log('[Stage 4] FAILURE: Missing required fields.');
+    return res.status(400).json({ 
+      success: false, 
+      message: 'The Altar demands both a name and a key. Your offering is incomplete.' 
+    });
+  }
+
+  // Normalize inputs (case-insensitive, trim whitespace)
+  const normalizedCompanion = companion_name.toLowerCase().trim();
+  const normalizedKey = sacrifice_key.toLowerCase().trim();
+
+  // Check if companion name is correct
+  if (normalizedCompanion !== correctCompanion) {
+    console.log('[Stage 4] FAILURE: Wrong companion name.');
+    return res.status(400).json({ 
+      success: false, 
+      message: 'The Altar does not recognize this name. The stone remains hidden.' 
+    });
+  }
+
+  // Check if sacrifice key is correct
+  if (normalizedKey !== correctKey) {
+    console.log('[Stage 4] FAILURE: Wrong sacrifice key.');
+    return res.status(400).json({ 
+      success: false, 
+      message: 'This is not the law of Vormir. The Altar rejects your offering.' 
+    });
+  }
+
+  // SUCCESS!
+  console.log('[Stage 4] SUCCESS: The sacrifice is accepted!');
+  return res.json({ 
+    success: true, 
+    message: 'The stone is yours. But at what cost?',
+    stoneValue: stoneValue
+  });
+});
+
 
 // --- Start Server ---
 app.listen(PORT, () => {

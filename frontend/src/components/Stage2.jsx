@@ -12,6 +12,14 @@ function Stage2() {
   // Check if user reached /stage2/asgard
   const hasCorrectPath = location.pathname === '/stage2/asgard';
 
+  // Set body background for this stage
+  useEffect(() => {
+    document.body.className = 'stage2-bg';
+    return () => {
+      document.body.className = '';
+    };
+  }, []);
+
   // Load saved state on mount
   useEffect(() => {
     if (isStageCompleted(2)) {
@@ -40,20 +48,9 @@ function Stage2() {
               <h3>🔵 Realm Riddle:</h3>
               <p className="riddle-text">
                 "Walk the path of the gods' realm,<br />
-                where the blue stone once opened the stars.<br />
-                Modify your destination to reach the realm of Asgard."
+                where the blue stone once opened the stars"
               </p>
             </div>
-          </div>
-          
-          <div className="hint space-hint" style={{
-            marginTop: '2rem',
-            padding: '1rem',
-            background: 'rgba(30, 30, 30, 0.7)',
-            borderLeft: '4px solid #2196f3',
-            borderRadius: '4px'
-          }}>
-            <b>💡 Hint:</b> Change the URL in your browser to /stage2/asgard
           </div>
         </>
       ) : (
