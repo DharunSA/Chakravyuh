@@ -8,8 +8,8 @@ import Stage2 from './components/Stage2.jsx';
 import Stage3 from './components/Stage3.jsx';
 import Stage4 from './components/Stage4.jsx';
 import Stage4API from './components/Stage4API.jsx';
+import Stage5 from './components/Stage5.jsx';
 // We will create these components later
-// import Stage5 from './components/Stage5';
 // import Stage6 from './components/Stage6';
 // import Stage7 from './components/Stage7';
 
@@ -38,6 +38,14 @@ function Stage4Wrapper() {
   );
 }
 
+function Stage5Wrapper() {
+  return (
+    <ProtectedRoute stageNumber={5}>
+      <Stage5 />
+    </ProtectedRoute>
+  );
+}
+
 function App() {
   return (
     <ChallengeProvider>
@@ -58,17 +66,10 @@ function App() {
           <Route path="/stage4" element={<Stage4Wrapper />} />
           <Route path="/stage4/api" element={<Stage4API />} />
           
+          {/* Stage 5 - Time Stone (requires Stage 4 completion) */}
+          <Route path="/stage5" element={<Stage5Wrapper />} />
+          
           {/* Placeholder routes for the next stages */}
-          <Route path="/stage5" element={
-            <ProtectedRoute stageNumber={5}>
-              <div>Stage 5 (Time Stone) Coming Soon...</div>
-            </ProtectedRoute>
-          } />
-          <Route path="/stage5" element={
-            <ProtectedRoute stageNumber={5}>
-              <div>Stage 5 (Time Stone) Coming Soon...</div>
-            </ProtectedRoute>
-          } />
           <Route path="/stage6" element={
             <ProtectedRoute stageNumber={6}>
               <div>Stage 6 (Mind Stone) Coming Soon...</div>
