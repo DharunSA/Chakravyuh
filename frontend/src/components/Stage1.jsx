@@ -21,6 +21,14 @@ function Stage1() {
   // To show/hide the form
   const [isComplete, setIsComplete] = useState(progress.stage1.completed);
 
+  // Set body background for this stage
+  useEffect(() => {
+    document.body.className = 'stage1-bg';
+    return () => {
+      document.body.className = '';
+    };
+  }, []);
+
   // Load saved state on mount
   useEffect(() => {
     if (progress.stage1.completed) {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useChallengeContext } from '../context/ChallengeContext';
 
 function Stage3() {
@@ -8,6 +9,14 @@ function Stage3() {
   const [secretCode, setSecretCode] = useState('');
   const [error, setError] = useState('');
   const stoneValue = "knowhere_illusion";
+
+  // Set body background for this stage
+  useEffect(() => {
+    document.body.className = 'stage3-bg';
+    return () => {
+      document.body.className = '';
+    };
+  }, []);
 
   // Load saved state on mount
   useEffect(() => {
@@ -52,7 +61,7 @@ function Stage3() {
             <div className="riddle-box reality-riddle">
               <h3>🔴 Reality Riddle:</h3>
               <p className="riddle-text">
-                "Some truths aren't displayed - they're preserved beneath glass and code alike.<br />
+                "Some truths aren't easy to crack - they're lost in text alike.<br />
                 The Mad Titan painted the stars red with deceit.<br />
                 He forged a dream so real, even gods bowed to it.<br />
                 Yet one promise pierced through falsehood - 'I love you 3000.'<br />
@@ -63,7 +72,7 @@ function Stage3() {
 
           <div className="source-file-link">
             <button onClick={handleDownload} type="button" className="download-button reality-download">
-              ⬇️ Download Source File
+              ⬇️ Download the file and uncover the truth
             </button>
           </div>
 
@@ -88,6 +97,9 @@ function Stage3() {
           <div className="success-screen-compact reality-success">
             <p>Stone 3 obtained</p>
             <p>Keep this with you: <code>{stoneValue}</code></p>
+            <Link to="/stage4" className="nav-link-compact">
+              Next Stage →
+            </Link>
           </div>
         </>
       )}
