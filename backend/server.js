@@ -42,7 +42,7 @@ app.post('/api/stage1/login', (req, res) => {
 
   const correctUsername = "thanos";
   const correctPasswordText = "novacorp";
-  const correctPasswordBinary = "01101110 01101111 01110110 01100001 01100011 01101111 01110010 01110000 00001010";
+  const correctPasswordBinary = "01101110 01101111 01110110 01100001 01100011 01101111 01110010 01110000";
   const stoneValue = "xandar_breached";
 
   // Check if username is correct

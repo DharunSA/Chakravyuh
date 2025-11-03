@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { useChallengeContext } from '../context/ChallengeContext';
 
 // Configure axios to *always* send cookies with requests
 axios.defaults.withCredentials = true;
 
 function Stage1() {
+  const { progress, completeStage, getStageToken } = useChallengeContext();
+  
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   
@@ -16,7 +19,15 @@ function Stage1() {
   const [showBinaryHint, setShowBinaryHint] = useState(false);
 
   // To show/hide the form
-  const [isComplete, setIsComplete] = useState(false);
+  const [isComplete, setIsComplete] = useState(progress.stage1.completed);
+
+  // Load saved state on mount
+  useEffect(() => {
+    if (progress.stage1.completed) {
+      setIsComplete(true);
+      setStoneValue(progress.stage1.stoneValue);
+    }
+  }, [progress.stage1]);
 
   const handleLogin = async (e) => {
     e.preventDefault(); // Stop the form from reloading the page
@@ -29,11 +40,15 @@ function Stage1() {
       });
 
       // --- Login Successful ---
+      const receivedStoneValue = response.data.stoneValue;
       setMessage(response.data.message);
-      setStoneValue(response.data.stoneValue);
+      setStoneValue(receivedStoneValue);
       setIsError(false);
       setShowBinaryHint(false);
       setIsComplete(true); // Hide the form, show the "next stage" link
+      
+      // Save progress to context
+      completeStage(1, receivedStoneValue);
 
     } catch (error) {
       // --- Login Failed ---
