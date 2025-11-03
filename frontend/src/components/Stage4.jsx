@@ -134,7 +134,7 @@ function Stage4() {
             <p className="value-label">Keep this with you:</p>
             <code className="stone-value">{progress.stage4?.stoneValue || 'vormir_sacrifice'}</code>
           </div>
-          <Link to="/" className="nav-link">Continue to Stage 5</Link>
+          <Link to="/stage5" className="nav-link">Continue to Stage 5</Link>
         </div>
       )}
     </div>

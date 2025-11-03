@@ -141,6 +141,45 @@ app.post('/api/stage4/sacrifice', (req, res) => {
   });
 });
 
+// --- STAGE 5: TIME STONE ---
+app.post('/api/stage5/time', (req, res) => {
+  const { time_key } = req.body;
+
+  console.log(`[Stage 5] Time Stone attempt: key='${time_key}'`);
+
+  const correctKey = "strange_bargain"; // The key from git history
+  const stoneValue = "strange_bargain";
+
+  // Check if key is provided
+  if (!time_key) {
+    console.log('[Stage 5] FAILURE: Missing time key.');
+    return res.status(400).json({ 
+      success: false, 
+      message: 'The Eye of Agamotto remains closed. You must provide a key.' 
+    });
+  }
+
+  // Normalize input
+  const normalizedKey = time_key.toLowerCase().trim();
+
+  // Check if key is correct
+  if (normalizedKey !== correctKey) {
+    console.log('[Stage 5] FAILURE: Wrong time key.');
+    return res.status(400).json({ 
+      success: false, 
+      message: 'The timeline rejects your key. You have not found the correct moment in time.' 
+    });
+  }
+
+  // SUCCESS!
+  console.log('[Stage 5] SUCCESS: Time Stone acquired!');
+  return res.json({ 
+    success: true, 
+    message: 'The Eye of Agamotto opens. You have mastered the flow of time.',
+    stoneValue: stoneValue
+  });
+});
+
 
 // --- Start Server ---
 app.listen(PORT, () => {
