@@ -180,6 +180,75 @@ app.post('/api/stage5/time', (req, res) => {
   });
 });
 
+// --- STAGE 6: MIND STONE (Final Assembly) ---
+app.post('/api/stage6/assemble', (req, res) => {
+  const { power_stone, space_stone, reality_stone, time_stone, soul_stone, mind_stone } = req.body;
+
+  console.log('[Stage 6] Gauntlet Assembly attempt:', req.body);
+
+  // Correct values from previous stages
+  const correctValues = {
+    power_stone: "xandar_breached",
+    space_stone: "tesseract_taken",
+    reality_stone: "knowhere_illusion",
+    time_stone: "strange_bargain",
+    soul_stone: "vormir_sacrifice",
+    mind_stone: "the_gauntlet_is_complete"
+  };
+
+  const stoneValue = "gauntlet_complete";
+
+  // Validate all stones are provided
+  if (!power_stone || !space_stone || !reality_stone || !time_stone || !soul_stone || !mind_stone) {
+    console.log('[Stage 6] FAILURE: Missing stone values.');
+    return res.status(400).json({ 
+      success: false, 
+      message: 'All six Infinity Stones must be provided to complete the Gauntlet.' 
+    });
+  }
+
+  // Normalize inputs
+  const normalizedInputs = {
+    power_stone: power_stone.toLowerCase().trim(),
+    space_stone: space_stone.toLowerCase().trim(),
+    reality_stone: reality_stone.toLowerCase().trim(),
+    time_stone: time_stone.toLowerCase().trim(),
+    soul_stone: soul_stone.toLowerCase().trim(),
+    mind_stone: mind_stone.toLowerCase().trim()
+  };
+
+  // Check which stones are correct
+  const validStones = {
+    power_stone: normalizedInputs.power_stone === correctValues.power_stone,
+    space_stone: normalizedInputs.space_stone === correctValues.space_stone,
+    reality_stone: normalizedInputs.reality_stone === correctValues.reality_stone,
+    time_stone: normalizedInputs.time_stone === correctValues.time_stone,
+    soul_stone: normalizedInputs.soul_stone === correctValues.soul_stone,
+    mind_stone: normalizedInputs.mind_stone === correctValues.mind_stone
+  };
+
+  // Check if all stones are correct
+  const allCorrect = Object.values(validStones).every(value => value === true);
+
+  if (!allCorrect) {
+    console.log('[Stage 6] FAILURE: Incorrect stone values.', validStones);
+    return res.status(400).json({ 
+      success: false, 
+      message: 'The Gauntlet rejects your assembly. One or more stone values are incorrect.',
+      validStones: validStones
+    });
+  }
+
+  // SUCCESS!
+  console.log('[Stage 6] SUCCESS: Infinity Gauntlet assembled!');
+  return res.json({ 
+    success: true, 
+    message: 'The Infinity Gauntlet is complete! All six stones are assembled.',
+    stoneValue: stoneValue,
+    validStones: validStones
+  });
+});
+
 
 // --- Start Server ---
 app.listen(PORT, () => {

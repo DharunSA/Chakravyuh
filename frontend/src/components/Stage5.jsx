@@ -102,7 +102,7 @@ function Stage5() {
         </>
       ) : (
         <div className="success-container time-success">
-          <h1 className="stage-title">Time Stone Acquired!</h1>
+          <h1 className="stage-title">Time Stone Acquired! 🟢</h1>
           <div className="time-stone-img">
             <img src="/stones/Time_Stone_VFX.webp" alt="Time Stone" className="stone-icon time-stone-obtained" />
           </div>
@@ -110,10 +110,14 @@ function Stage5() {
             <p>"The Eye of Agamotto is yours. You have mastered the flow of time."</p>
           </div>
           <div className="stone-value-display">
-            <p className="value-label">Keep this with you:</p>
+            <p className="value-label">Stone Value:</p>
             <code className="stone-value">{progress.stage5?.stoneValue || 'time_mastered'}</code>
           </div>
-          <Link to="/" className="nav-link">Continue to Stage 6</Link>
+          <div className="extra-hint-box">
+            <p className="hint-label">💡 You might need this too in your journey:</p>
+            <code className="hint-value">thestrangestone</code>
+          </div>
+          <Link to="/stage6" className="nav-link">Continue to Stage 6</Link>
         </div>
       )}
     </div>
