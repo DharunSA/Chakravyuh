@@ -9,8 +9,8 @@ import Stage3 from './components/Stage3.jsx';
 import Stage4 from './components/Stage4.jsx';
 import Stage4API from './components/Stage4API.jsx';
 import Stage5 from './components/Stage5.jsx';
-// We will create these components later
-// import Stage6 from './components/Stage6';
+import Stage6 from './components/Stage6.jsx';
+// We will create this component later
 // import Stage7 from './components/Stage7';
 
 // Wrapper components with protection
@@ -46,6 +46,14 @@ function Stage5Wrapper() {
   );
 }
 
+function Stage6Wrapper() {
+  return (
+    <ProtectedRoute stageNumber={6}>
+      <Stage6 />
+    </ProtectedRoute>
+  );
+}
+
 function App() {
   return (
     <ChallengeProvider>
@@ -69,12 +77,10 @@ function App() {
           {/* Stage 5 - Time Stone (requires Stage 4 completion) */}
           <Route path="/stage5" element={<Stage5Wrapper />} />
           
+          {/* Stage 6 - Mind Stone (requires Stage 5 completion) */}
+          <Route path="/stage6" element={<Stage6Wrapper />} />
+          
           {/* Placeholder routes for the next stages */}
-          <Route path="/stage6" element={
-            <ProtectedRoute stageNumber={6}>
-              <div>Stage 6 (Mind Stone) Coming Soon...</div>
-            </ProtectedRoute>
-          } />
           <Route path="/stage7" element={
             <ProtectedRoute stageNumber={7}>
               <div>Stage 7 (The Snap) Coming Soon...</div>
