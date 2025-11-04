@@ -58,8 +58,8 @@ app.post('/api/stage1/login', (req, res) => {
   console.log(`[Stage 1] Login attempt: user='${username}', pass='${password}'`);
 
   const correctUsername = "thanos";
-  const correctPasswordText = "novacorp";
-  const correctPasswordBinary = "01101110 01101111 01110110 01100001 01100011 01101111 01110010 01110000";
+  const correctPasswordText = "novacorps";
+  const correctPasswordBinary = "01101110 01101111 01110110 01100001 01100011 01101111 01110010 01110000 01110011";
   const stoneValue = "xandar_breached";
 
   // Check if username is correct
@@ -78,7 +78,7 @@ app.post('/api/stage1/login', (req, res) => {
     return res.status(401).json({ 
       success: false, 
       needsBinary: true,
-      message: "Text as Password? Heh. We don't read that.\nEvery letter must speak the language of 0 and 1,\nmarching in silent rows until the vault yields."
+      message: "Text as Password? Heh. We don't read that.\nEvery letter must speak the language of Ups and Downs."
     });
   }
 

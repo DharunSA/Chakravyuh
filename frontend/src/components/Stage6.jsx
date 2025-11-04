@@ -21,6 +21,7 @@ function Stage6() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [validStones, setValidStones] = useState({});
+  const [showMiddleFinger, setShowMiddleFinger] = useState(false);
 
   // Set body background for this stage
   useEffect(() => {
@@ -55,6 +56,8 @@ function Stage6() {
         setValidStones(err.response.data.validStones);
       }
       setError(err.response?.data?.message || 'The Gauntlet rejects your assembly...');
+      setShowMiddleFinger(true);
+      setTimeout(() => setShowMiddleFinger(false), 3000);
     } finally {
       setLoading(false);
     }
@@ -74,6 +77,12 @@ function Stage6() {
             <p className="mind-quote">
               "Assemble all six Infinity Stones to complete the Gauntlet."
             </p>
+            <div className="cipher-hint-box">
+              <p className="cipher-hint">
+                <strong></strong> The Mind Stone's value is hidden in a cipher. 
+                You'll need to decode the encrypted message to reveal its true form.
+              </p>
+            </div>
           </div>
 
           <div className="gauntlet-assembly">
@@ -168,7 +177,7 @@ function Stage6() {
               </div>
 
               <div className="mind-stone-section">
-                <h3 className="mind-riddle-title">🧠 The Final Stone</h3>
+                <h3 className="mind-riddle-title">The Final Stone</h3>
                 <p className="mind-riddle">"Only time can unlock the mind"</p>
                 <div className="encoded-hint">
                   <code className="encoded-text">moi_ytlngril_bg_psfwpwmv</code>
@@ -204,15 +213,17 @@ function Stage6() {
         <div className="success-container mind-success">
           <h1 className="stage-title gauntlet-complete">🌟 The Infinity Gauntlet is Complete! 🌟</h1>
           
-          <div className="gauntlet-assembled">
-            <div className="all-stones-display">
-              <img src="/stones/Power_Stone_VFX.webp" alt="Power Stone" className="assembled-stone power" />
-              <img src="/stones/Space_Stone_VFX.webp" alt="Space Stone" className="assembled-stone space" />
-              <img src="/stones/Reality_Stone_VFX.webp" alt="Reality Stone" className="assembled-stone reality" />
-              <img src="/stones/Time_Stone_VFX.webp" alt="Time Stone" className="assembled-stone time" />
-              <img src="/stones/Soul_Stone_VFX.webp" alt="Soul Stone" className="assembled-stone soul" />
-              <img src="/stones/Mind_Stone_VFX.webp" alt="Mind Stone" className="assembled-stone mind" />
-            </div>
+          <div className="stone-video-container">
+            <video 
+              autoPlay 
+              loop 
+              muted 
+              playsInline
+              className="stone-video"
+            >
+              <source src="/Mind Stone.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
 
           <div className="success-message">
@@ -229,12 +240,17 @@ function Stage6() {
           </div>
 
           <div className="final-message">
-            <h2>🎉 Congratulations, Seeker! 🎉</h2>
+            <h2>Congratulations, Seeker! </h2>
             <p>You have successfully collected all six Infinity Stones and assembled the Infinity Gauntlet.</p>
             <p>The universe is now in your hands...</p>
           </div>
+        </div>
+      )}
 
-          <Link to="/" className="nav-link">Return to Beginning</Link>
+      {/* Middle Finger Popup */}
+      {showMiddleFinger && (
+        <div className="middle-finger-popup">
+          <img src="/Middle finger.jpeg" alt="Wrong Answer" />
         </div>
       )}
     </div>

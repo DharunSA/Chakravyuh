@@ -13,11 +13,11 @@ function Stage1() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   
-  // To display messages to the user
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const [stoneValue, setStoneValue] = useState('');
   const [showBinaryHint, setShowBinaryHint] = useState(false);
+  const [showMiddleFinger, setShowMiddleFinger] = useState(false);
 
   // To show/hide the form
   const [isComplete, setIsComplete] = useState(progress.stage1.completed);
@@ -65,10 +65,20 @@ function Stage1() {
         setMessage(error.response.data.message);
         setShowBinaryHint(error.response.data.needsBinary || false);
         setIsError(!error.response.data.needsBinary); // Don't show as error if it's the binary hint
+        
+        // Show middle finger popup for errors
+        if (!error.response.data.needsBinary) {
+          setShowMiddleFinger(true);
+          setTimeout(() => setShowMiddleFinger(false), 3000);
+        }
       } else {
         setMessage('Error connecting to the vault. Is the server running?');
         setIsError(true);
         setShowBinaryHint(false);
+        
+        // Show middle finger popup
+        setShowMiddleFinger(true);
+        setTimeout(() => setShowMiddleFinger(false), 3000);
       }
       setIsComplete(false);
     }
@@ -91,7 +101,7 @@ function Stage1() {
             {/* --- Riddles Section --- */}
             <div className="riddles-section">
               <div className="riddle-box">
-                <h3>🔮 Username Riddle:</h3>
+                <h3>Username Riddle:</h3>
                 <p className="riddle-text">
                   "He sought balance, yet birthed chaos.<br />
                   Half alive, half gone — his symmetry divine.<br />
@@ -99,12 +109,15 @@ function Stage1() {
                 </p>
               </div>
               <div className="riddle-box">
-                <h3>🔮 Password Riddle:</h3>
+                <h3>Password Riddle:</h3>
                 <p className="riddle-text">
                   "We were the peacekeepers of the stars,<br />
                   Guardians of light in a galaxy of scars.<br />
-                  We locked away the Orb — until he came."
+                  We locked away the Orb — until he came." <br />
                 </p>
+                <div className="riddle-note">
+                  <strong>Note:</strong> The password should be in lowercase without any spaces.
+                </div>
               </div>
             </div>
 
@@ -146,6 +159,18 @@ function Stage1() {
         <>
           {/* --- Success Screen --- */}
           <div className="success-screen-compact">
+            <div className="stone-video-container">
+              <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                className="stone-video"
+              >
+                <source src="/Power stone.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
             <p>Stone 1 obtained</p>
             <p>Keep this with you: <code>{stoneValue}</code></p>
             <Link to="/stage2" className="nav-link-compact">
@@ -159,6 +184,13 @@ function Stage1() {
       {!isComplete && message && (
         <div className={`message ${isError ? 'error' : showBinaryHint ? 'binary-hint' : 'success'}`}>
           {message}
+        </div>
+      )}
+
+      {/* Middle Finger Popup */}
+      {showMiddleFinger && (
+        <div className="middle-finger-popup">
+          <img src="/Middle finger.jpeg" alt="Wrong Answer" />
         </div>
       )}
 

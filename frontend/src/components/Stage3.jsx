@@ -8,6 +8,7 @@ function Stage3() {
   const [isSolved, setIsSolved] = useState(progress.stage3.completed);
   const [secretCode, setSecretCode] = useState('');
   const [error, setError] = useState('');
+  const [showMiddleFinger, setShowMiddleFinger] = useState(false);
   const stoneValue = "knowhere_illusion";
 
   // Set body background for this stage
@@ -33,6 +34,8 @@ function Stage3() {
       completeStage(3, stoneValue);
     } else {
       setError('❌ Incorrect secret! The reality you seek lies elsewhere...');
+      setShowMiddleFinger(true);
+      setTimeout(() => setShowMiddleFinger(false), 3000);
     }
   };
 
@@ -61,11 +64,11 @@ function Stage3() {
             <div className="riddle-box reality-riddle">
               <h3>🔴 Reality Riddle:</h3>
               <p className="riddle-text">
-                "Some truths aren't easy to crack - they're lost in text alike.<br />
-                The Mad Titan painted the stars red with deceit.<br />
-                He forged a dream so real, even gods bowed to it.<br />
-                Yet one promise pierced through falsehood - 'I love you 3000.'<br />
-                There lies the point where love rewrites reality."
+                             "He snapped the stars into silence, but love endures beyond dust.<br />
+                In the scroll of endless words, somewhere deep<br />
+                a promise waits, not at the start, nor the end,<br />
+                but where thousands of hearts would stop to feel again."'<br />
+
               </p>
             </div>
           </div>
@@ -95,6 +98,18 @@ function Stage3() {
         <>
           {/* --- Success Screen --- */}
           <div className="success-screen-compact reality-success">
+            <div className="stone-video-container">
+              <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                className="stone-video"
+              >
+                <source src="/Reality Stone.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
             <p>Stone 3 obtained</p>
             <p>Keep this with you: <code>{stoneValue}</code></p>
             <Link to="/stage4" className="nav-link-compact">
@@ -102,6 +117,13 @@ function Stage3() {
             </Link>
           </div>
         </>
+      )}
+
+      {/* Middle Finger Popup */}
+      {showMiddleFinger && (
+        <div className="middle-finger-popup">
+          <img src="/Middle finger.jpeg" alt="Wrong Answer" />
+        </div>
       )}
     </div>
   );

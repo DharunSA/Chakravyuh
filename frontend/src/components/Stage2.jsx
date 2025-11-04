@@ -47,8 +47,8 @@ function Stage2() {
             <div className="riddle-box space-riddle">
               <h3>🔵 Realm Riddle:</h3>
               <p className="riddle-text">
-                "Walk the path of the gods' realm,<br />
-                where the blue stone once opened the stars"
+Beyond the stars and thunder lies the gods’ home.<br/>
+ Whisper its name in your path to proceed.
               </p>
             </div>
           </div>
@@ -57,6 +57,18 @@ function Stage2() {
         <>
           {/* --- Success Screen --- */}
           <div className="success-screen-compact space-success">
+            <div className="stone-video-container">
+              <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                className="stone-video"
+              >
+                <source src="/Space Stone.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
             <p>Stone 2 obtained</p>
             <p>Keep this with you: <code>{stoneValue}</code></p>
             <Link to="/stage3" className="nav-link-compact">

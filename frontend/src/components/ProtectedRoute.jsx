@@ -5,23 +5,19 @@ import { useChallengeContext } from '../context/ChallengeContext';
 function ProtectedRoute({ children, stageNumber }) {
   const { canAccessStage, progress } = useChallengeContext();
 
-  // ============================================
-  // 🚧 DEVELOPMENT MODE - PROTECTION DISABLED 🚧
-  // ============================================
-  // Comment out the return below to enable protection
-  return children;
-  
-  // ============================================
-  // PRODUCTION CODE (Currently disabled)
-  // ============================================
-  
   // Check if user can access this stage
   if (!canAccessStage(stageNumber)) {
     // Find the last accessible stage
     let redirectPath = '/';
     
     // Check which stages are completed and redirect to the next available one
-    if (progress.stage2?.completed) {
+    if (progress.stage5?.completed) {
+      redirectPath = '/stage6';
+    } else if (progress.stage4?.completed) {
+      redirectPath = '/stage5';
+    } else if (progress.stage3?.completed) {
+      redirectPath = '/stage4';
+    } else if (progress.stage2?.completed) {
       redirectPath = '/stage3';
     } else if (progress.stage1?.completed) {
       redirectPath = '/stage2';

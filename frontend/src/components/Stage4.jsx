@@ -15,6 +15,7 @@ function Stage4() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showMiddleFinger, setShowMiddleFinger] = useState(false);
 
   // Set body background for this stage
   useEffect(() => {
@@ -49,6 +50,8 @@ function Stage4() {
       } else {
         setError(err.response?.data?.message || 'The altar rejects your offering...');
       }
+      setShowMiddleFinger(true);
+      setTimeout(() => setShowMiddleFinger(false), 3000);
     } finally {
       setLoading(false);
     }
@@ -73,13 +76,13 @@ function Stage4() {
           <div className="soul-grid">
             <div className="riddles-column">
               <div className="soul-riddle">
-                <h3>⚔️ Companion's Name</h3>
+                <h3>Companion's Name</h3>
                 <p className="riddle-text">Who fell from the cliff on Vormir?</p>
                 <p className="hint-text"><em>The price of the stone was paid in blood.</em></p>
               </div>
 
               <div className="soul-riddle">
-                <h3>🔑 Sacrifice Key</h3>
+                <h3>Sacrifice Key</h3>
                 <p className="riddle-text">The guardian's law, hidden in layers:</p>
                 <div className="encoded-string">
                   WW91IHRob3VnaHQgSSB3aWxsIGdpdmUgeW91IHRoZSBrZXkgdGhpcyBlYXNpbHk/IEhlbGwgTmFoISEhIApZb3UgR290dGEgZGVjb2RlIHRoaXMgdG9vOiBTR1Z5WlNCcGN5QjViM1Z5SUhOaFkzSnBabWxqWlNCclpYazZJSE52ZFd4ZlptOXlYMkZmYzI5MWJBPT0=
@@ -125,8 +128,17 @@ function Stage4() {
       ) : (
         <div className="success-container soul-success">
           <h1 className="stage-title">Soul Stone Acquired!</h1>
-          <div className="soul-stone-img">
-            <img src="/stones/Soul_Stone_VFX.webp" alt="Soul Stone" className="stone-icon soul-stone-obtained" />
+          <div className="stone-video-container">
+            <video 
+              autoPlay 
+              loop 
+              muted 
+              playsInline
+              className="stone-video"
+            >
+              <source src="/Soul Stone.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
           <div className="success-message">
             <p>"The Soul Stone is yours. The sacrifice has been accepted."</p>
@@ -136,6 +148,13 @@ function Stage4() {
             <code className="stone-value">{progress.stage4?.stoneValue || 'vormir_sacrifice'}</code>
           </div>
           <Link to="/stage5" className="nav-link">Continue to Stage 5</Link>
+        </div>
+      )}
+
+      {/* Middle Finger Popup */}
+      {showMiddleFinger && (
+        <div className="middle-finger-popup">
+          <img src="/Middle finger.jpeg" alt="Wrong Answer" />
         </div>
       )}
     </div>

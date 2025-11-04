@@ -13,6 +13,7 @@ function Stage5() {
   const [timeKey, setTimeKey] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showMiddleFinger, setShowMiddleFinger] = useState(false);
 
   // Set body background for this stage
   useEffect(() => {
@@ -37,6 +38,8 @@ function Stage5() {
       }
     } catch (err) {
       setError(err.response?.data?.message || 'The Time Stone slips through your fingers...');
+      setShowMiddleFinger(true);
+      setTimeout(() => setShowMiddleFinger(false), 3000);
     } finally {
       setLoading(false);
     }
@@ -104,8 +107,17 @@ function Stage5() {
       ) : (
         <div className="success-container time-success">
           <h1 className="stage-title">Time Stone Acquired! 🟢</h1>
-          <div className="time-stone-img">
-            <img src="/stones/Time_Stone_VFX.webp" alt="Time Stone" className="stone-icon time-stone-obtained" />
+          <div className="stone-video-container">
+            <video 
+              autoPlay 
+              loop 
+              muted 
+              playsInline
+              className="stone-video"
+            >
+              <source src="/Time Stone.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
           <div className="success-message">
             <p>"The Eye of Agamotto is yours. You have mastered the flow of time."</p>
@@ -115,10 +127,17 @@ function Stage5() {
             <code className="stone-value">{progress.stage5?.stoneValue || 'time_mastered'}</code>
           </div>
           <div className="extra-hint-box">
-            <p className="hint-label">💡 You might need this too in your journey:</p>
+            <p className="hint-label">Trust me, you'll need this too in your journey!</p>
             <code className="hint-value">thestrangestone</code>
           </div>
           <Link to="/stage6" className="nav-link">Continue to Stage 6</Link>
+        </div>
+      )}
+
+      {/* Middle Finger Popup */}
+      {showMiddleFinger && (
+        <div className="middle-finger-popup">
+          <img src="/Middle finger.jpeg" alt="Wrong Answer" />
         </div>
       )}
     </div>
