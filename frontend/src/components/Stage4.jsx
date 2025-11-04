@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useChallengeContext } from '../context/ChallengeContext';
 import axios from 'axios';
+import API_URL from '../config';
 
 axios.defaults.withCredentials = true;
 
@@ -37,7 +38,7 @@ function Stage4() {
 
     try {
       const payload = JSON.parse(formData.payload);
-      const response = await axios.post('http://localhost:5000/api/stage4/sacrifice', payload);
+      const response = await axios.post(`${API_URL}/api/stage4/sacrifice`, payload);
       
       if (response.data.success) {
         completeStage(4, response.data.stone);

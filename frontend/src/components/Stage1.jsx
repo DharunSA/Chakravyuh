@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useChallengeContext } from '../context/ChallengeContext';
+import API_URL from '../config';
 
 // Configure axios to *always* send cookies with requests
 axios.defaults.withCredentials = true;
@@ -42,7 +43,7 @@ function Stage1() {
     
     try {
       // Send the login attempt to our Node.js backend
-      const response = await axios.post('http://localhost:5000/api/stage1/login', {
+      const response = await axios.post(`${API_URL}/api/stage1/login`, {
         username,
         password
       });

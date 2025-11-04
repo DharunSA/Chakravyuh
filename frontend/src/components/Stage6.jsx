@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useChallengeContext } from '../context/ChallengeContext';
 import axios from 'axios';
+import API_URL from '../config';
 
 axios.defaults.withCredentials = true;
 
@@ -43,7 +44,7 @@ function Stage6() {
     setError('');
 
     try {
-      const response = await axios.post('http://localhost:5000/api/stage6/assemble', stoneValues);
+      const response = await axios.post(`${API_URL}/api/stage6/assemble`, stoneValues);
       
       if (response.data.success) {
         setValidStones(response.data.validStones || {});
