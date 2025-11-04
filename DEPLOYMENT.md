@@ -3,6 +3,7 @@
 ## Environment Variables Setup
 
 ### Backend (.env)
+
 Create a `.env` file in the `backend` directory:
 
 ```env
@@ -11,6 +12,7 @@ FRONTEND_URL=https://your-frontend-app.vercel.app
 ```
 
 ### Frontend (.env)
+
 Create a `.env` file in the `frontend` directory:
 
 ```env
@@ -20,6 +22,7 @@ REACT_APP_API_URL=https://your-backend-api.vercel.app
 ## Local Development
 
 ### Backend
+
 ```bash
 cd backend
 npm install
@@ -27,6 +30,7 @@ npm start
 ```
 
 ### Frontend
+
 ```bash
 cd frontend
 npm install
@@ -36,6 +40,7 @@ npm start
 ## Vercel Deployment
 
 ### Deploy Backend
+
 1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
 2. Import the `backend` folder
 3. Add environment variables:
@@ -44,13 +49,16 @@ npm start
 4. Deploy
 
 ### Deploy Frontend
+
 1. Import the `frontend` folder to Vercel
 2. Add environment variables:
    - `REACT_APP_API_URL` = (your backend URL from step above)
 3. Deploy
 
 ### Update CORS
+
 After both are deployed:
+
 1. Update the backend's `FRONTEND_URL` environment variable with your actual frontend URL
 2. Redeploy the backend
 
